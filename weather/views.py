@@ -5,10 +5,10 @@ import requests
 
 
 def get_weather(request):
-    city = request.GET.get('city')
+    city = request.POST.get('city')
 
     if not city:
-        return JsonResponse(
+        return render(request,'index.html',
             {"Error":"Only Mention City Name"},
             status=400
         )
@@ -18,7 +18,7 @@ def get_weather(request):
     response=requests.get(url)
 
     if response.status_code != 200:
-        return JsonResponse(
+        return  render(request,'index.html',
             {"City Not Found"},status=400
         )
     
@@ -31,5 +31,5 @@ def get_weather(request):
         "weather":data["weather"][0]["main"],
         "windspeed":data["wind"]["speed"]
     }
-    
-    return JsonResponse(fetch_data)
+
+    return render(request,'index.html',fetch_data)

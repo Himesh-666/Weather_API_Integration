@@ -1,0 +1,32 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Weather App</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+
+<div class="card">
+    <h1>Weather App</h1>
+
+    <form method="POST">
+        {% csrf_token %}
+        <input type="text" name="city" placeholder="Enter city" required>
+        <button type="submit">Get Weather</button>
+    </form>
+         {% if city_name %}
+        <div class="result">
+            <h2>{{ city_name }}</h2>
+            <p>Temperature: {{ temperature }} °C</p>
+            <p>Humidity: {{ humidity }}</p>
+            <p>Weather: {{ weather }}%</p>
+            <p>Wind: {{ windspeed }}%</p>
+        </div>
+        {% endif%}
+        <p class="error">{{ error }}</p>
+
+</div>
+
+</body>
+</html>
